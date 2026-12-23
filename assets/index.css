@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #DC2626;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #991B1B;
+  --color-on-primary-container: #FEE2E2;
+  --color-secondary: #E4E4E7;
+  --color-on-secondary: #18181B;
+  --color-background: #0F0F12;
+  --color-on-background: #FAFAFA;
+  --color-surface: #141417;
+  --color-surface-dim: #09090B;
+  --color-surface-bright: #27272C;
+  --color-surface-container-lowest: #09090B;
+  --color-surface-container-low: #18181B;
+  --color-surface-container: #1E1E22;
+  --color-surface-container-high: #27272C;
+  --color-surface-container-highest: #323238;
+  --color-on-surface: #FAFAFA;
+  --color-on-surface-variant: #A1A1AA;
+  --color-outline: #52525B;
+  --color-outline-variant: #2E2E34;
+  --color-error: #EF4444;
+  --color-on-error: #1C1C1C;
+  --color-success: #22C55E;
+  --color-on-success: #052E16;
+  --color-warning: #FACC15;
+  --color-on-warning: #18181B;
+  --color-map-safe: #FFFFFF;
+  --color-map-low: #FACC15;
+  --color-map-high: #F97316;
+  --color-map-active: #EF4444;
+
+  --font-display: "Vazirmatn", system-ui, sans-serif;
+  --font-headline: "Vazirmatn", system-ui, sans-serif;
+  --font-title: "Vazirmatn", system-ui, sans-serif;
+  --font-body: "Vazirmatn", system-ui, sans-serif;
+  --font-label: "Vazirmatn", system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #0F0F12;
+    color: #FAFAFA;
+    font-family: "Vazirmatn", system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #0F0F12;
+    color: #FAFAFA;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    outline-color: #DC2626;
+  }
+}
+
+@keyframes tickerScrollRtl {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerScrollRtl 34s linear infinite;
+}
+
+.ticker-wrapper:hover .ticker-track,
+.ticker-wrapper:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}
+
+.iran-province {
+  cursor: pointer;
+  transition: opacity 150ms ease-out, stroke-width 150ms ease-out, filter 150ms ease-out;
+}
+
+.iran-province:hover {
+  opacity: 0.88;
+  filter: brightness(1.06);
+}
+
+.iran-province:focus-visible {
+  outline: none;
+  stroke: #DC2626;
+  stroke-width: 3;
+}
